@@ -1,0 +1,92 @@
+# =========================================================
+# Miscellaneous
+# =========================================================
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.build/
+.buildlog/
+.history
+.svn/
+.swiftpm/
+migrate_working_dir/
+
+# =========================================================
+# IntelliJ / Android Studio
+# =========================================================
+*.iml
+*.ipr
+*.iws
+.idea/
+
+# =========================================================
+# VS Code
+# Uncomment the next line if you do NOT want to upload
+# VS Code project settings.
+# =========================================================
+#.vscode/
+
+# =========================================================
+# Flutter / Dart / Pub
+# =========================================================
+**/doc/api/
+**/ios/Flutter/.last_build_id
+.dart_tool/
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+build/
+coverage/
+
+# =========================================================
+# Flutter generated files
+# =========================================================
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+**/Generated.xcconfig
+**/flutter_export_environment.sh
+
+# =========================================================
+# iOS generated Flutter files
+# =========================================================
+/ios/Flutter/ephemeral/
+/ios/Flutter/Generated.xcconfig
+/ios/Flutter/flutter_export_environment.sh
+
+# =========================================================
+# Local iOS backup
+# =========================================================
+/ios_backup/
+
+# =========================================================
+# Android generated build files
+# =========================================================
+/android/app/debug/
+/android/app/profile/
+/android/app/release/
+
+# =========================================================
+# Symbolication
+# =========================================================
+app.*.symbols
+
+# =========================================================
+# Obfuscation
+# =========================================================
+app.*.map.json
+
+# =========================================================
+# macOS generated files
+# =========================================================
+**/Pods/
+**/.symlinks/
+**/DerivedData/
+**/*.xcuserstate
+
+# =========================================================
+# Xcode user-specific files
+# =========================================================
+**/xcuserdata/

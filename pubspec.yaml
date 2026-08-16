@@ -1,0 +1,79 @@
+name: faculty_attendance_app
+description: College Faculty Attendance System
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+
+# =========================================================
+# DEPENDENCIES
+# =========================================================
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # NETWORK
+  http: ^1.2.0
+
+  # DATE FORMAT
+  intl: ^0.19.0
+
+  # SESSION STORAGE
+  shared_preferences: ^2.2.2
+
+  # SECURE STORAGE
+  flutter_secure_storage: ^9.0.0
+
+  # INTERNET CHECK
+  connectivity_plus: ^6.0.3
+
+  # LOADING INDICATORS
+  flutter_spinkit: ^5.2.0
+
+  # STATE / COLLECTION HELPERS
+  collection: ^1.18.0
+
+  # iOS / ANDROID ICONS
+  cupertino_icons: ^1.0.8
+
+
+# =========================================================
+# DEV DEPENDENCIES
+# =========================================================
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints: ^5.0.0
+
+  # Launcher icon generator
+  flutter_launcher_icons: ^0.13.1
+
+
+# =========================================================
+# FLUTTER CONFIGURATION
+# =========================================================
+flutter:
+  uses-material-design: true
+
+  # -------------------------------------------------------
+  # ASSETS
+  # -------------------------------------------------------
+  assets:
+    - assets/images/logo.png
+
+
+# =========================================================
+# APP ICON CONFIGURATION
+# =========================================================
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/images/logo.png"
+  remove_alpha_ios: true
+
+  # Android adaptive icon settings
+  adaptive_icon_background: "#FFFFFF"
+  adaptive_icon_foreground: "assets/images/logo.png"
