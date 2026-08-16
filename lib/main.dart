@@ -35,7 +35,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: "Faculty Attendance System",
+      title: "Faculty Attendance System - iOS Test",
       debugShowCheckedModeBanner: false,
 
       //////////////////////////////////////////////////
