@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'screens/login_screen.dart';
 import 'screens/faculty_dashboard.dart';
 import 'services/api_service.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 ////////////////////////////////////////////////////////
 /// MAIN ENTRY
@@ -81,13 +82,43 @@ class _AppBootstrapState extends State<AppBootstrap> {
 
   Future<void> _initialize() async {
     try {
-      await ApiService.loadSession();
+      final prefs = await SharedPreferences.getInstance();
+
+      // =====================================================
+      // FIRST LAUNCH OF THIS APP VERSION
+      // =====================================================
+      // Change this value whenever you want a new APK version
+      // to start from the Login screen once.
+      const String startupVersion = "2026-09-15-01";
+
+      final previousStartupVersion = prefs.getString("startup_version");
+
+      if (previousStartupVersion != startupVersion) {
+        // Clear any old saved login/session.
+        await ApiService.logout();
+
+        // Mark this version as initialized.
+        final freshPrefs = await SharedPreferences.getInstance();
+
+        await freshPrefs.setString(
+          "startup_version",
+          startupVersion,
+        );
+
+        debugPrint(
+          "🆕 NEW APP VERSION → Starting with Login Screen",
+        );
+      } else {
+        // Normal startup → restore existing login session.
+        await ApiService.loadSession();
+      }
     } catch (e) {
-      debugPrint("Session load error: $e");
+      debugPrint("Session startup error: $e");
     }
 
-    // 🔥 small delay improves stability on real devices
-    await Future.delayed(const Duration(milliseconds: 300));
+    await Future.delayed(
+      const Duration(milliseconds: 300),
+    );
 
     if (!mounted) return;
 
